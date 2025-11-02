@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Park Rental Management System</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+    
+    <div id="sidebar">
+        <div class="logo">
+            <image src="parkingrental.png" width="230" height="102" alt="PARKING RENTAL">
+            
+            <small id="roleLabel" class="card-description">Status: Not Logged In</small>
+        </div>
+
+        <div id="sidebar-content">
+            
+            <div id="roleSelectionNav">
+                <div class="nav-section-title">Select Role</div>
+                <div class="nav-item" onclick="showSidebarLogin('admin')" id="navAdminSelect">
+                    <i data-lucide="shield"></i> Admin Access
+
+                </div>
+                <div class="nav-item" onclick="showSidebarLogin('user')" id="navUserSelect">
+                    <i data-lucide="user"></i> User Access
+                </div>
+            </div>
+
+            <div id="adminLoginPanelSidebar" class="sidebar-login-form hidden">
+                <div class="nav-section-title" style="padding: 0 0 10px;">Admin Login</div>
+                <div class="input-group">
+                    <input type="text" id="adminUsername" class="input" placeholder="Username">
+                </div>
+                <div class="input-group">
+                    <input type="password" id="adminPassword" class="input" placeholder="Password">
+                </div>
+                <button class="button" style="width: 100%;" onclick="submitLogin('admin')">
+                    <i data-lucide="log-in"></i> Login
+                </button>
+                <div class="nav-item" style="margin-top: 10px; padding: 5px 0;" onclick="showSidebarLogin('select')">
+                    <i data-lucide="arrow-left" style="width: 14px;"></i> Back to Role Select
+                </div>
+            </div>
+
+            <div id="userLoginPanelSidebar" class="sidebar-login-form hidden">
+                <div class="nav-section-title" style="padding: 0 0 10px;">User Login</div>
+                <div class="input-group">
+                    <input type="text" id="userUsername" class="input" placeholder="Username">
+                </div>
+                <div class="input-group">
+                    <input type="password" id="userPassword" class="input" placeholder="Password">
+                </div>
+                <button class="button" style="width: 100%;" onclick="submitLogin('user')">
+                    <i data-lucide="log-in"></i> Login
+                </button>
+                <div class="nav-item" style="margin-top: 10px; padding: 5px 0;" onclick="showSidebarLogin('select')">
+                    <i data-lucide="arrow-left" style="width: 14px;"></i> Back to Role Select
+                </div>
+            </div>
+
+
+            <div id="adminNav" class="hidden">
+                <div class="nav-section-title">Admin Menu</div>
+                <div class="nav-item active" onclick="showPanel('dashboardPanel', 'navAdminDashboard')" id="navAdminDashboard">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </div>
+                <div class="nav-item" onclick="showPanel('viewListPanel', 'navVehicleList')" id="navVehicleList">
+                    <i data-lucide="list"></i> Active Vehicles
+                </div>
+                <div class="nav-item" onclick="showPanel('paymentPanel', 'navPayment')" id="navPayment">
+                    <i data-lucide="credit-card"></i> Payment Process
+                </div>
+                <div class="nav-item" onclick="showPanel('historyPanel', 'navHistory')" id="navHistory">
+                    <i data-lucide="history"></i> Parking History
+                </div>
+                <div class="nav-item" onclick="showPanel('settingsPanel', 'navSettings')" id="navSettings">
+                    <i data-lucide="settings"></i> Settings
+                </div>
+            </div>
+
+            <div id="userNav" class="hidden">
+                <div class="nav-section-title">User Menu</div>
+                <div class="nav-item active" onclick="showPanel('viewListPanel', 'navUserList')" id="navUserList">
+                    <i data-lucide="list"></i> Active Vehicles
+                </div>
+                <div class="nav-item" onclick="showPanel('paymentPanel', 'navUserPayment')" id="navUserPayment">
+                    <i data-lucide="credit-card"></i> Payment Process
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="sidebar-footer hidden" id="sidebarFooter">
+            <button class="button button-secondary" style="width: 100%;" onclick="logout()">
+                <i data-lucide="log-out"></i>
+                <span id="logoutText">Exit System</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="mainContent">
+        
+        <div id="initialWelcome" class="card">
+            <h1 class="card-title">Welcome to Park Rental System</h1>
+            <p class="card-description">Please log in using the panel on the left sidebar to access system features.</p>
+            <i data-lucide="car" style="width: 64px; height: 64px; margin-top: 20px; color: var(--primary-color);"></i>
+        </div>
+        
+        <div id="dashboardPanel" class="card hidden">
+            <div class="flex-between">
+                <h1 class="card-title">Admin Dashboard</h1>
+                <small style="color: #6b7280;">Welcome back, Admin!</small>
+            </div>
+            <p class="card-description">Quick overview of system activity.</p>
+            
+            <div class="grid-2" style="margin-top: 20px;">
+                <div class="card" style="padding: 20px; text-align: center;">
+                    <div style="font-size: 30px; font-weight: bold;" id="activeVehiclesCount">0</div>
+                    <div style="font-weight: 500;">Active Vehicles</div>
+                </div>
+                <div class="card" style="padding: 20px; text-align: center;">
+                    <div style="font-size: 30px; font-weight: bold; color: var(--success-color);" id="totalRevenue">₱0.00</div>
+                    <div style="font-weight: 500;">Total Revenue</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="viewListPanel" class="card hidden">
+            <h1 class="card-title">Active Vehicles List</h1>
+            <p class="card-description">Add new vehicles or check out existing ones.</p>
+
+            <div style="background: #ffffff; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #e2e8f0;">
+                <h3 style="margin-bottom: 12px; font-size: 18px; display: flex; align-items: center; gap: 8px;">
+                    <i data-lucide="plus" style="width: 20px; height: 20px;"></i> Add New Vehicle
+                </h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center;"> 
+                    
+                    <input type="text" id="addItemInput" class="input" placeholder="e.g., ABC-1234, John's Car" 
+                        style="padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 6px; width: 100%; box-sizing: border-box; font-size: 16px;">
+                    
+                    <button class="button button-primary" onclick="addItem()" 
+                        style="padding: 10px 15px; font-size: 14px; display: flex; align-items: center; gap: 5px; border: none; border-radius: 6px; cursor: pointer; white-space: nowrap;">
+                        <i data-lucide="plus" style="width: 18px; height: 18px;"></i> Add Vehicle
+                    </button>
+                </div>
+            </div>
+            <table class="table" id="viewListTable">
+                <thead>
+                    <tr>
+                        <th style="width: 20%;">Vehicle</th>
+                        <th style="width: 15%;">Date</th>
+                        <th style="width: 15%;">Time In</th>
+                        <th style="width: 15%;">Duration</th>
+                        <th style="width: 10%;">Status</th>
+                        <th style="width: 25%;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="viewListBody">
+                </tbody>
+            </table>
+             <div id="noVehicles" style="text-align: center; padding: 40px; color: #6b7280; border: 1px dashed var(--border-color); border-radius: 8px;" class="hidden">
+                <i data-lucide="car" style="width: 48px; height: 48px; margin-bottom: 12px;"></i>
+                <p>No vehicles currently parked</p>
+            </div>
+        </div>
+
+        <div id="historyPanel" class="card hidden">
+            <div class="card-header" style="padding: 0; margin-bottom: 10px;">
+                <div class="flex-between">
+                    <h1 class="card-title">Parking History</h1>
+                    <button class="button button-danger" onclick="clearHistory()" 
+                        style="padding: 8px 15px; font-size: 14px; border: none; border-radius: 6px; cursor: pointer; 
+                                width: auto; flex-grow: 0; display: flex; align-items: center; gap: 5px; white-space: nowrap;">
+                        <i data-lucide="trash-2" style="width: 18px; height: 18px;"></i> Clear All
+                    </button>
+                </div>
+            </div>
+            
+            <p class="card-description">All completed parking sessions and payments.</p>
+
+            <table class="table">
+                <thead>
+                        <p class="card-description">All completed parking sessions and payments.</p>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Date</th>
+                        <th>Time In</th>
+                        <th>Time Out</th>
+                        <th>Fee</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTable">
+                </tbody>
+            </table>
+             <div id="noHistory" style="text-align: center; padding: 40px; color: #6b7280; border: 1px dashed var(--border-color); border-radius: 8px;" class="hidden">
+                <i data-lucide="history" style="width: 48px; height: 48px; margin-bottom: 12px;"></i>
+                <p>No parking history yet</p>
+            </div>
+        </div>
+        
+        <div id="paymentPanel" class="card hidden">
+            <h1 class="card-title">Payment Process</h1>
+            <p class="card-description">Calculate fees and generate receipts for checked-out vehicles.</p>
+            
+            <div class="grid-2">
+                <div>
+                    <h3 style="margin-bottom: 16px; font-size: 18px;">💳 Calculate Parking Fee</h3>
+                    
+                    <div class="input-group">
+                        <label class="label">Select Vehicle</label>
+                        <select id="paymentSelect" class="input" onchange="updatePaymentInfo()">
+                            <option value="">Choose a vehicle to process payment</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="label">Duration</label>
+                        <input type="text" id="paymentDuration" class="input" readonly style="background: #f1f5f9;">
+                    </div>
+
+                    <div class="payment-summary card" style="background: #f0f9ff; border: 1px solid #93c5fd; padding: 20px;">
+                        <div class="flex-between">
+                            <span style="font-size: 18px; font-weight: bold;">Total Payment:</span>
+                            <span id="totalPayment" style="font-size: 28px; font-weight: bold; color: var(--success-color);">₱0.00</span>
+                        </div>
+                    </div>
+
+                    <button class="button button-success" onclick="confirmPayment()" style="width: 100%; margin-top: 15px;">
+                        <i data-lucide="receipt"></i>
+                        Confirm Payment & Generate Receipt
+                    </button>
+                </div>
+
+                <div>
+                    <h3 style="margin-bottom: 16px; font-size: 18px;">⏳ Pending Payments</h3>
+                    <div id="pendingPayments" style="max-height: 400px; overflow-y: auto; padding-right: 10px;">
+                        </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="receiptPanel" class="card hidden" style="max-width: 450px; margin: 0 auto;">
+            <div class="card-header" style="margin-bottom: 15px;">
+                <div class="flex-between">
+                    <h1 class="card-title" style="font-size: 20px;">Payment Receipt</h1>
+                    <button class="button" onclick="printReceipt()" style="padding: 8px 15px;">
+                        <i data-lucide="printer" style="width: 18px;"></i> Print
+                    </button>
+                </div>
+            </div>
+
+            <div class="receipt" id="receiptContent">
+                </div>
+        </div>
+
+        <div id="settingsPanel" class="card hidden" style="max-width: 500px; margin: 0 auto;">
+            <div class="card-header" style="text-align: center;">
+                <h1 class="card-title">System Settings</h1>
+                <p class="card-description">Update usernames and passwords for system access.</p>
+            </div>
+            <div class="input-group">
+                <label class="label" for="newAdminUsername">Admin Username</label>
+                <input type="text" id="newAdminUsername" class="input">
+            </div>
+            <div class="input-group">
+                <label class="label" for="newAdminPassword">Admin Password</label>
+                <input type="password" id="newAdminPassword" class="input">
+            </div>
+            <hr style="margin: 20px 0; border: none; border-top: 1px dashed #e2e8f0;">
+            <div class="input-group">
+                <label class="label" for="newUserUsername">User Username</label>
+                <input type="text" id="newUserUsername" class="input">
+            </div>
+            <div class="input-group">
+                <label class="label" for="newUserPassword">User Password</label>
+                <input type="password" id="newUserPassword" class="input">
+            </div>
+            <button class="button button-success" style="width: 100%; margin-top: 10px;" onclick="saveSettings()">
+                <i data-lucide="save"></i> Save Changes
+            </button>
+        </div>
+
+    </div>
+    
+    <script src="script.js"></script>
+
+</body>
+</html>

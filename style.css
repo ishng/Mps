@@ -1,0 +1,407 @@
+/* ==================================== */
+/* == CSS STYLING == */
+/* ==================================== */
+
+/* CSS Variables for a consistent color palette */
+:root {
+    --logo-navy: #1D2232; /* Navy Blue background ng logo */
+    --logo-gold: #E8A838; /* Gold/Yellow accent ng logo */
+    --logo-accent-blue: #6875AA; /* Muted Blue accent sa logo */
+    --primary-color: var(--logo-gold);
+    --primary-dark: #cc9132;
+    --secondary-color: #6b7280;
+    --background-color: #708090;
+    --card-background: #f8f8ff;
+    --border-color: #e2e8f0; /* Light Gray - ginagamit sa table at card border */
+    --text-color: #334155;
+    --shadow: 0 4px 15px rgba(0,0,0,0.08);
+    --border-radius: 12px;
+    --sidebar-width: 280px;
+    --danger-color: #E8A838; /* Gold (Check Out, Clear All) */
+    --success-color: #000000; /* Valid black hex code (Revenue/Success) */
+}
+
+/* Base Layout */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--background-color);
+    min-height: 100vh;
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    overflow-x: hidden;
+    margin: 0;
+}
+
+/* --- Sidebar Styling --- */
+#sidebar {
+    width: var(--sidebar-width);
+    background: #0c1826;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 50;
+}
+
+.logo {
+    padding: 0 20px 20px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 15px;
+}
+
+.logo-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.logo-text {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--primary-dark);
+    margin-top: 10px;
+    display: block;
+}
+
+.nav-section-title {
+    color: #6b7280;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    padding: 10px 20px 5px;
+    font-weight: 600;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    margin: 4px 10px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.nav-item:hover {
+    background: #253147;
+    color: var(--logo-gold);
+}
+
+.nav-item.active {
+    background: #1D2232;
+    color: var(--logo-gold);
+    box-shadow: none;
+    font-weight: 600;
+}
+
+.nav-item.active i {
+    color: white !important;
+}
+
+#sidebar-content {
+    flex-grow: 1;
+    padding: 0 10px;
+    overflow-y: auto;
+}
+
+.sidebar-login-form {
+    padding: 15px 20px;
+    margin: 10px 0;
+    border-radius: 8px;
+    background: var(--logo-navy);
+    /* Gawing Puti ang text sa loob (tulad ng "Admin Login") */
+    color: white;
+}
+
+/* I-ADD o I-TARGET ang text at links sa loob ng form */
+.sidebar-login-form p, .sidebar-login-form a, .sidebar-login-form label {
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+/* Make logout button smaller, white text, subtle glow, and less prominent */
+.sidebar-footer .button {
+    font-size: 14px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    width: 140px;
+    color: #fff; /* white text */
+    box-shadow: 0 6px 18px rgba(232,168,56,0.18), inset 0 -6px 12px rgba(0,0,0,0.05);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+}
+.sidebar-footer .button:hover {
+    box-shadow: 0 10px 30px rgba(232,168,56,0.28), 0 0 40px rgba(232,168,56,0.10);
+    transform: translateY(-1px);
+}
+
+/* --- Main Content Area Styling --- */
+#mainContent {
+    margin-left: var(--sidebar-width);
+    flex-grow: 1;
+    padding: 30px;
+    max-width: calc(100% - var(--sidebar-width));
+}
+
+.card {
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 28px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+        /* =============================== */
+        /* Total Payment card styles      */
+        /* =============================== */
+}
+
+.card-title {
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    color: black;
+}
+.card-description {
+    font-size: 16px;
+    color: gray;
+    margin-bottom: 20px;
+}
+/* Pending Payments card amount color */
+.pending-amount, .card .amount {
+    color: #334155;
+    font-weight: bold;
+    /* =============================== */
+    /* Pending Payments card amount color */
+    /* =============================== */
+}
+
+/* General UI components */
+.input-group { margin-bottom: 16px; }
+.label { display: block; margin-bottom: 6px; font-weight: 500; color: #374151; }
+.input { 
+    width: 100%; 
+    padding: 10px 12px; 
+    border: 1px solid #d1d1d1; 
+    border-radius: 8px; 
+    font-size: 16px; 
+    transition: all 0.3s ease; 
+    box-sizing: border-box;
+    background: white;
+        /* =============================== */
+        /* Input field styles              */
+        /* =============================== */
+}
+.input:focus { 
+    border-color: #999; 
+    outline: none; 
+    box-shadow: 0 0 0 2px rgba(0,0,0,0.1); 
+}
+
+.button,
+button,
+input[type="button"],
+input[type="submit"] {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: var(--logo-navy);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(232,168,56,0.28);
+}
+.button:hover,
+button:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+    box-shadow: 0 10px 30px rgba(232,168,56,0.35), 0 0 40px rgba(232,168,56,0.12);
+    transform: translateY(-2px);
+    filter: brightness(1.02);
+    color: white;
+}
+
+/* Make selects and dropdowns use light-gray styling */
+select.input, select {
+    background: #ededed;
+    color: var(--text-color);
+    border: 1px solid #cccccc;
+}
+select:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0,0,0,0.08);
+    border-color: #bdbdbd;
+}
+/* Option hover styling (browser support varies) */
+select option:hover, option:hover {
+    background: #e0e0e0;
+    color: var(--text-color);
+}
+
+.button-success {
+    /* Use gold by default but keep semantic class for JS hooks */
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: var(--logo-navy);
+    box-shadow: 0 4px 10px rgba(232,168,56,0.28);
+}
+.button-success:hover {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+    color: white;
+    box-shadow: 0 10px 30px rgba(232,168,56,0.35), 0 0 40px rgba(232,168,56,0.12);
+}
+
+.button-danger {
+    /* Default to gold but keep a visual distinction via border and hover */
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: var(--logo-navy);
+    border: 1px solid rgba(239,68,68,0.08);
+    box-shadow: 0 4px 10px rgba(232,168,56,0.28);
+}
+.button-danger:hover {
+    /* show danger intent on hover to avoid accidental actions */
+    background: var(--danger-color);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(239,68,68,0.28);
+}
+
+.button-secondary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: var(--logo-navy);
+    box-shadow: none;
+}
+.button-secondary:hover {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+    color: white;
+    box-shadow: 0 10px 30px rgba(232,168,56,0.35), 0 0 40px rgba(232,168,56,0.12);
+}
+
+.hidden { display: none !important; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+
+/* Flex Utilities */
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.items-center { align-items: center; }
+
+/* Initial State Card */
+#initialWelcome {
+    text-align: center;
+    margin-top: 50px;
+    padding: 50px;
+    border: 2px dashed var(--border-color);
+    background: #ffffff;
+}
+
+/* Table Styling */
+.table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.table th, .table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+.table th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Receipt Panel Styling for Print */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #receiptPanel, #receiptPanel * {
+        visibility: visible;
+    }
+    #receiptPanel {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: none !important;
+        margin: 0 !important;
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        background: white;
+    }
+    .card-header, .button {
+        display: none !important;
+    }
+}
+
+/* --- STATUS TAGS: PARKED / PAID / ERROR (standardized) --- */
+.status-tag {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: none;
+    text-align: center;
+    box-shadow: none;
+}
+
+/* Change parked & paid to use the error color as background per request */
+.status-parked {
+    background-color: #e5e7eb; /* same as error background */
+    color: #6b7280; /* error text color */
+}
+
+.status-paid {
+    background-color: #e5e7eb; /* use error background for paid as requested */
+    color: #6b7280;
+}
+
+.status-error {
+    background-color: #e5e7eb;
+    color: #6b7280;
+}
+
+/* Ensure parked 'purple' badges use black text on error background as requested */
+.status-parked-alt {
+    background-color: #e5e7eb;
+    color: #000;
+}
+
+/* Accessibility: make focus outlines visible for keyboard users */
+a:focus, button:focus, .input:focus {
+    outline: 3px solid rgba(232,168,56,0.18);
+    outline-offset: 2px;
+}
